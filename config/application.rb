@@ -12,7 +12,7 @@ module UpkiTools
     # Application version
     VERSION = Upki::Tools::VERSION
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 6.1
+    config.load_defaults 8.1
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -23,6 +23,11 @@ module UpkiTools
     # config.eager_load_paths << Rails.root.join("extras")
     config.time_zone = "Tokyo"
     config.i18n.default_locale = :ja
+    # Bootstrap 5.3 (gem) still uses Sass @import and legacy color functions.
+    # Silence the resulting Dart Sass deprecation noise until Bootstrap migrates.
+    config.sass.quiet_deps = true
+    config.sass.silence_deprecations = %w[import global-builtin color-functions if-function]
+
     config.generators do |g|
       g.test_framework :rspec,
                        view_specs: false,

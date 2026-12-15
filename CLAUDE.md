@@ -19,7 +19,6 @@ bin/setup
 
 # Manual dependency installation
 bundle install
-npm install
 ```
 
 ### Database
@@ -50,8 +49,7 @@ bundle exec rubocop -a   # Auto-fix linting issues
 
 ### Assets
 ```bash
-bin/webpack              # Compile assets
-bin/rails assets:precompile  # Precompile for production
+bin/rails assets:precompile  # Precompile for production (Sprockets + Dart Sass, no Node.js)
 ```
 
 ## Architecture
@@ -67,11 +65,10 @@ bin/rails assets:precompile  # Precompile for production
 - **TSV Integration**: Handles tab-separated data format for UPKI system communication
 - **Batch Operations**: Mass certificate management (revocation, updates)
 - **File Management**: ZIP archive creation for certificate delivery
-- **Svelte Components**: Reactive frontend components in `app/javascript/`
 
 ### Technology Stack
-- **Backend**: Ruby 3.4.4, Rails 8.0.2, SQLite3 2.7, Puma 6.0
-- **Frontend**: Importmap-rails, Turbo-rails, Stimulus-rails, Bootstrap 5.3, jQuery
+- **Backend**: Ruby 4.0, Rails 8.1, SQLite3 (sqlite3 gem 2.x), Puma 8
+- **Frontend**: Importmap-rails, Turbo-rails, Stimulus-rails, Bootstrap 5.3 (dartsass-sprockets), jQuery
 - **Testing**: RSpec with FactoryBot, Guard for automation
 - **Security**: RSA 2048-bit keys, SHA-256 signatures, CSRF protection
 

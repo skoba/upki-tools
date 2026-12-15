@@ -31,16 +31,17 @@ dockerの設定もつけていますので、お試しはそちらでもどう�
 
 ### 必要なソフトウェア
 
-- **Ruby**: 3.4.4
-- **Rails**: 8.0.2
-- **データベース**: SQLite3 2.7
-- **Node.js**: 推奨版（パッケージ管理用）
+- **Ruby**: 4.0（4.0.10で動作確認）
+- **Rails**: 8.1（8.1.4.1で動作確認）
+- **データベース**: SQLite3（sqlite3 gem 2.x）
+
+Node.js / npm は不要です（JavaScriptはImportmap、SCSSはDart Sassで処理します）。
 
 ### 依存ライブラリ
 
 主要なライブラリとその役割：
 
-- **Puma 6.0**: Webサーバー
+- **Puma 8**: Webサーバー
 - **Bootstrap 5.3**: UIフレームワーク
 - **Importmap-rails**: JavaScriptモジュール管理
 - **Turbo-rails**: SPA風ナビゲーション
@@ -99,9 +100,6 @@ cd upki-tools
 ```bash
 # Ruby gem のインストール
 bundle install
-
-# JavaScript パッケージのインストール
-npm install
 ```
 
 #### 3. データベースの準備
@@ -329,5 +327,6 @@ SQLite3データベースファイル `db/*.sqlite3` を定期的にバックア
 
 ## 更新履歴
 
+- **2026年12月**: Ruby 4.0 / Rails 8.1へのアップグレード、Dart Sassへの移行、Webpacker・Unicorn関連ファイルの削除
 - **2025年**: Rails 8.0.2へのアップグレード、モダンフロントエンド技術への移行
 - **従来版**: Rails 6.x/7.x、Webpacker使用版

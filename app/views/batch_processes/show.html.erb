@@ -45,7 +45,7 @@
 	   <% end %>
 	 </td>
          <td><%= certificate.operator_fqdn %></td>
-        <td><%= certificate.submitted.to_s(:jp_order) %></td>
+        <td><%= certificate.submitted&.to_fs(:jp_order) %></td>
         <td><%= certificate.operator_name %></td>
         <td><%= certificate.operator_email %></td>
         <td><%= certificate.operator_software %></td>
@@ -69,7 +69,6 @@
 	<% else %>
          <td><%= certificate.revocation_completed %></td>
 	<% end %>
-        <!-- <td><%= l certificate.last_updated %></td> -->
         <!-- <td><%= link_to '詳細', certificate, class: "btn btn-info"  %></td> -->
         <!-- <td><%= link_to '更新', edit_certificate_path(certificate), class: update_button_class(certificate) %></td> -->
         <!-- <td><%= link_to '失効', certificate_path(certificate), method: :delete, class: delete_button_class(certificate) %></td> -->
