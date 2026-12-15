@@ -1,6 +1,6 @@
-# Rails 8.0.2 + Ruby 3.4.4 環境でUPKI証明書管理システムを構築
+# Rails 8.1 + Ruby 4.0 環境でUPKI証明書管理システムを構築
 # 注意: 本番環境では適切なセキュリティ設定をしてください
-FROM ruby:3.4.4
+FROM ruby:4.0.10
 
 # 必要なパッケージのインストール
 RUN apt-get update -qq && \
@@ -8,8 +8,6 @@ RUN apt-get update -qq && \
         build-essential \
         pkg-config \
         libsqlite3-dev \
-        nodejs \
-        npm \
         curl \
         git \
         vim \
@@ -19,16 +17,11 @@ RUN apt-get update -qq && \
 # 作業ディレクトリを設定
 WORKDIR /app
 
-# Gemfile と Gemfile.lock をコピー
-COPY Gemfile Gemfile.lock ./
+# Gemfile をコピー (Gemfile.lock は存在する場合のみ)
+COPY Gemfile Gemfile.lock* ./
 
-# Bundler のインストールと gem の インストール
-RUN gem install bundler:2.6.9
+# gem のインストール (Bundler は Ruby 4.0 同梱のものを使用)
 RUN bundle install
-
-# package.json があれば npm install も実行
-COPY package*.json ./
-RUN npm install 2>/dev/null || echo "package.json not found, skipping npm install"
 
 # アプリケーションコードをコピー
 COPY . .

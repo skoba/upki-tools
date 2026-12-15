@@ -29,7 +29,7 @@ class CertificatesController < ApplicationController
     if @certificate.valid?
       generate_and_download_certificate_zip(@certificate, passphrase_param)
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -38,11 +38,11 @@ class CertificatesController < ApplicationController
     if @certificate.update(certificate_params.except(:passphrase))
       generate_and_download_certificate_zip(@certificate, passphrase_param, :update)
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
-  # DELETE /certificates/1 or /certificates/1.json
+  # GET /certificates/revoke/1 (失効フォーム表示) / DELETE /certificates/1
   def destroy
   end
 
@@ -87,7 +87,7 @@ class CertificatesController < ApplicationController
         target_files = [private_key, tsv]
 
         # ZIPファイル作成
-        ::Zip::File.open(zip, Zip::File::CREATE) do |zipfile|
+        ::Zip::File.open(zip, create: true) do |zipfile|
           target_files.each do |file|
             zipfile.add File.basename(file), file
           end

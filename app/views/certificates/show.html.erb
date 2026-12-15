@@ -230,5 +230,5 @@
 </p>
 
 <%= link_to '更新処理', edit_certificate_path(@certificate), class: update_button_class(@certificate) %>
-<%= link_to '失効処理', certificate_path(@certificate), method: :delete, class: delete_button_class(@certificate) %>
+<%= link_to '失効処理', revoke_certificate_path(@certificate), class: delete_button_class(@certificate) %>
 <%= link_to '一覧に戻る', certificates_path, class: "btn btn-primary" %>

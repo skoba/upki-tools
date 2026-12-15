@@ -1,6 +1,6 @@
 <h1>サーバ証明書失効</h1>
 
-<%= form_with(model: @certificate, method: :post, url: {action: 'revoke'}) do |form| %>
+<%= form_with(model: @certificate, method: :post, url: revoke_certificate_path(@certificate), data: { turbo: false }) do |form| %>
   <% if @certificate.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@certificate.errors.count, "error") %> prohibited this certificate from being saved:</h2>

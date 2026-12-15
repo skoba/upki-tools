@@ -9,7 +9,7 @@ class BatchRevocationController < ApplicationController
     file_folder = File.join(Rails.root,'tmp')
     file_name_body = "batch_revocation"
     tsv_file = (File.join(file_folder, "#{file_name_body}.tsv"))
-    tsv = ''
+    tsv = +''
     certificates.each do |certificate|
       certificate.assign_attributes(operator_name: form_params[:operator_name], operator_email: form_params[:operator_email], revocation_reason_code: form_params[:revocation_reason_code], revocation_reason: form_params[:revocation_reason])
       tsv << certificate.revoke_tsv

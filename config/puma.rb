@@ -30,7 +30,12 @@ pidfile ENV.fetch("PIDFILE") { "tmp/pids/server.pid" }
 # Workers do not work on JRuby or Windows (both of which do not support
 # processes).
 #
-# workers ENV.fetch("WEB_CONCURRENCY") { 2 }
+# (Unicorn は Ruby 4.0 で動作しないため、マルチプロセス運用は Puma の workers で行う。
+#  例: WEB_CONCURRENCY=3 PORT=3333 RAILS_ENV=production bin/rails server)
+if (worker_count = ENV["WEB_CONCURRENCY"].to_i) > 1
+  workers worker_count
+  preload_app!
+end
 
 # Use the `preload_app!` method when specifying a `workers` number.
 # This directive tells Puma to first boot the application and load code

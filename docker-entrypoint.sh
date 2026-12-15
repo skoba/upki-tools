@@ -11,12 +11,6 @@ bundle config set --local path 'vendor/bundle'
 echo "💎 Ruby gemをインストール中..."
 bundle install
 
-# Node.jsの依存関係をインストール
-if [ -f "package.json" ]; then
-    echo "📦 Node.js依存関係をインストール中..."
-    npm install
-fi
-
 # データベースの準備
 echo "🗄️ データベースを準備中..."
 bundle exec rails db:prepare

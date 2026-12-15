@@ -121,7 +121,6 @@ example.com等のダミーデータを使用してください
    
    # またはローカル環境
    bundle install
-   npm install
    bin/rails db:prepare
    ```
 

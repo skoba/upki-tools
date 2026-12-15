@@ -61,9 +61,10 @@ RSpec.describe CertificatesController, type: :request do
       expect(response).to have_http_status(:ok)
     end
     
-    it 'assigns a new certificate' do
+    it 'renders a new certificate form prefilled with the profile operator' do
       get new_certificate_path
-      expect(assigns(:certificate)).to be_a_new(Certificate)
+      expect(response.body).to include('action="/certificates"')
+      expect(response.body).to include(Profile.email)
     end
   end
 
@@ -126,7 +127,7 @@ RSpec.describe CertificatesController, type: :request do
     context 'with invalid parameters' do
       it 'renders the new template with errors' do
         post certificates_path, params: { certificate: invalid_attributes }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('prohibited this certificate from being saved')
       end
     end
@@ -187,9 +188,42 @@ RSpec.describe CertificatesController, type: :request do
     context 'with invalid parameters' do
       it 'renders the edit template with errors' do
         patch certificate_path(certificate), params: { certificate: invalid_update_attributes }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('prohibited this certificate from being saved')
       end
+    end
+  end
+
+  describe 'navigation without rails-ujs (Turbo era)' do
+    let!(:certificate) { create(:certificate) }
+
+    it 'links the revoke button on the index to the revocation form with a plain GET' do
+      get certificates_path
+      expect(response.body).to include(%(href="#{revoke_certificate_path(certificate)}"))
+      expect(response.body).not_to include('data-method=')
+    end
+
+    it 'links the batch update button on the index to the TSV upload form' do
+      get certificates_path
+      expect(response.body).to include(%(href="#{edit_batch_processes_path}"))
+    end
+
+    it 'links the revoke button on the detail page to the revocation form with a plain GET' do
+      get certificate_path(certificate)
+      expect(response.body).to include(%(href="#{revoke_certificate_path(certificate)}"))
+      expect(response.body).not_to include('data-method=')
+    end
+  end
+
+  describe 'GET /certificates/revoke/:id' do
+    let(:certificate) { create(:certificate) }
+
+    it 'renders the revocation form as a non-Turbo form so the TSV download reaches the browser' do
+      get revoke_certificate_path(certificate)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('サーバ証明書失効')
+      expect(response.body).to match(/<form[^>]*data-turbo="false"[^>]*action="#{Regexp.escape(revoke_certificate_path(certificate))}"|<form[^>]*action="#{Regexp.escape(revoke_certificate_path(certificate))}"[^>]*data-turbo="false"/)
     end
   end
 
@@ -207,7 +241,7 @@ RSpec.describe CertificatesController, type: :request do
       post revoke_certificate_path(certificate), params: { certificate: revoke_attributes }
       
       expect(response).to have_http_status(:ok)
-      expect(response.content_type).to eq('text/plain')
+      expect(response.content_type).to eq('application/octet-stream')
       expect(response.headers['Content-Disposition']).to include('attachment')
       expect(response.headers['Content-Disposition']).to include("#{certificate.operator_fqdn}.tsv")
     end
